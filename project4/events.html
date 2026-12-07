@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+
+        :root {
+            --ink: #172238;
+            --blue: #2376aa;
+            --teal: #08a9a0;
+            --cream: #fff;
+        }
+
+        html, body { margin: 0; }
+
+        body {
+            color: var(--ink);
+            background: #fff;
+            font-family: "DM Sans", Arial, sans-serif;
+        }
+
+        a { color: inherit; }
+
+        .site-header {
+            min-height: 78px;
+            padding: 12px max(4%, calc((100% - 1180px) / 2));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: #fff;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand-mark {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border: none;
+        }
+
+        .brand-name {
+            font-family: "Roboto Condensed", Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .01em;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: clamp(14px, 2vw, 28px);
+            font-family: "Roboto Condensed", Arial, sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        nav a { text-decoration: none; }
+    .menu-toggle { display: none; }
+
+    .site-header nav a:not(.ticket-link) { transition: color .18s ease; }
+    .site-header nav a:not(.ticket-link):hover,
+    .site-header nav a:not(.ticket-link):focus-visible { color: var(--teal); }
+    .ticket-link, .button, .hero-button, .get-tickets { transition: filter .18s ease; }
+    .ticket-link:hover, .ticket-link:focus-visible,
+    .button:hover, .button:focus-visible,
+    .hero-button:hover, .hero-button:focus-visible,
+    .get-tickets:hover, .get-tickets:focus-visible { filter: brightness(.88); }
+    .menu-toggle { transition: color .18s ease, background-color .18s ease; }
+    .menu-toggle:hover, .menu-toggle:focus-visible { color: #fff; background: var(--teal); }
+
+        .ticket-link {
+            padding: 8px 12px;
+            color: #fff;
+            background: var(--teal);
+            font-size: 13px;
+        }
+
+        .hero {
+            min-height: 410px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-start;
+            padding: 38px max(6%, calc((100% - 1120px) / 2)) 112px;
+            color: #fff;
+            background:
+                linear-gradient(90deg, rgba(30, 42, 55, .82) 0%, rgba(24, 71, 94, .48) 52%, rgba(9, 51, 75, .18) 100%),
+                url("https://images.unsplash.com/photo-1564399579883-451a5d44ec08?auto=format&fit=crop&w=1800&q=88") center 56% / cover;
+        }
+
+        .hero-eyebrow {
+            margin: 0 0 12px;
+            font-family: "Roboto Condensed", Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .02em;
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(38px, 4.4vw, 60px);
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .hero-copy {
+            max-width: 720px;
+            margin: 0 0 18px;
+            font-size: 15px;
+            line-height: 1.45;
+        }
+
+        .hero-button {
+            display: inline-block;
+            padding: 9px 14px;
+            color: #fff;
+            background: var(--blue);
+            text-decoration: none;
+            font-family: "Roboto Condensed", Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        main {
+            background: #fff;
+            padding: 24px max(6%, calc((100% - 1120px) / 2)) 32px;
+        }
+
+        main > h2 {
+            margin: 0 0 14px;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 28px;
+        }
+
+        .event-list {
+            display: grid;
+            gap: 18px;
+        }
+
+        .event {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            align-items: start;
+            gap: 18px;
+        }
+
+        .event img {
+            display: block;
+            width: 160px;
+            max-width: 160px;
+            height: 108px;
+            object-fit: cover;
+        }
+
+        .event-copy {
+            min-height: 108px;
+            padding: 10px 16px 8px;
+            background: var(--cream);
+        }
+
+        .event-title {
+            margin: 0 0 5px;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 18px;
+            line-height: 1.1;
+        }
+
+        .event-description {
+            margin: 0 0 7px;
+            font-size: 11px;
+            line-height: 1.45;
+            font-weight: 700;
+        }
+
+        .event-meta {
+            margin: 0 0 7px;
+            font-size: 9px;
+            line-height: 1.35;
+        }
+
+        .event-link {
+            font-size: 9px;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .learning-strip {
+            min-height: 145px;
+            margin: 0 max(6%, calc((100% - 1120px) / 2)) 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 26px 24px;
+            color: var(--ink);
+            background: #08d0c7;
+        }
+
+        .learning-strip h2 {
+            max-width: 380px;
+            margin: 0 0 7px;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 22px;
+            line-height: 1.18;
+        }
+
+        .learning-strip p {
+            margin: 0 0 10px;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .learning-strip a {
+            font-size: 10px;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .site-footer {
+            min-height: 150px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            padding: 26px max(6%, calc((100% - 1120px) / 2));
+            color: #fff;
+            background: var(--blue);
+        }
+
+        .site-footer h2 {
+            margin: 0 0 7px;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 17px;
+            line-height: 1;
+        }
+
+        .site-footer p {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        @media (max-width: 760px) {
+            .site-header { position: relative; flex-wrap: nowrap; padding: 14px 5%; }
+            .nav-menu { position: relative; margin-left: auto; }
+            .menu-toggle { display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 8px 11px; border: 1px solid currentColor; color: inherit; background: transparent; cursor: pointer; font-family: "Roboto Condensed", Arial, sans-serif; font-size: 14px; font-weight: 700; }
+            .menu-icon { width: 18px; height: 2px; background: currentColor; box-shadow: 0 -6px currentColor, 0 6px currentColor; }
+            .nav-menu nav { display: none; position: absolute; top: calc(100% + 10px); right: 0; z-index: 20; width: min(240px, calc(100vw - 32px)); flex-direction: column; align-items: stretch; gap: 0; padding: 8px; border: 1px solid #dfe4e8; background: #fff; box-shadow: 0 8px 24px rgba(23, 34, 56, .16); font-size: 15px; }
+            .nav-menu.is-open nav { display: flex; }
+            .nav-menu nav a { padding: 10px 12px; }
+            .nav-menu nav .ticket-link { margin-top: 4px; text-align: center; }
+            .hero { min-height: 390px; padding: 36px 6% 48px; }
+            main { padding: 24px 6% 32px; }
+            .event { grid-template-columns: 1fr; gap: 8px; }
+            .event img { width: 100%; height: 210px; }
+            .event-copy { min-height: 0; }
+            .learning-strip { margin: 0 6% 24px; }
+            .site-footer { grid-template-columns: 1fr; gap: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Aurora Art Museum home">
+            <img class="brand-mark" src="logo.png" alt="Aurora Art Museum logo">
+            <span class="brand-name">AURORA ART MUSEUM</span>
+        </a>
+        <div class="nav-menu">
+            <button class="menu-toggle" type="button" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span>Menu</span></button>
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="exhibitions.html">Exhibitions</a>
+                <a href="events.html">Events</a>
+                <a href="visit.html">Visit</a>
+                <a class="ticket-link" href="visit.html">Get tickets</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <p class="hero-eyebrow">What's on</p>
+        <h1>Events &amp; learning</h1>
+        <p class="hero-copy">Get closer to the collection through talks, tours and hands-on experiences.</p>
+        <a class="hero-button" href="#events">Explore &amp; tours &amp; tastings</a>
+    </section>
+
+    <main id="events">
+        <div class="event-list">
+            <article class="event">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Group taking part in a gallery discussion">
+                <div class="event-copy">
+                    <h2 class="event-title">First Fridays</h2>
+                    <p class="event-description">Be introduced to the region and explore the heart of the museum.</p>
+                    <p class="event-meta">6pm &ndash; 8pm &middot; Free</p>
+                    <a class="event-link" href="visit.html">Book a place</a>
+                </div>
+            </article>
+
+            <article class="event">
+                <img src="https://images.unsplash.com/photo-1560785496-3c9d27877182?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Family enjoying an art workshop">
+                <div class="event-copy">
+                    <h2 class="event-title">Family Sundays</h2>
+                    <p class="event-description">Talk, imagine and create together to respond, teach and wonder.</p>
+                    <p class="event-meta">10am &ndash; 1pm &middot; 12 free</p>
+                    <a class="event-link" href="visit.html">Book a place</a>
+                </div>
+            </article>
+
+            <article class="event">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Visitors attending an artist talk">
+                <div class="event-copy">
+                    <h2 class="event-title">Artist Talks</h2>
+                    <p class="event-description">Go behind the scenes and discover different perspectives on the collection.</p>
+                    <p class="event-meta">Fri. 6:30pm &middot; £10</p>
+                    <a class="event-link" href="visit.html">Book a place</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <section class="learning-strip">
+        <h2>Learning beyond<br>the gallery</h2>
+        <p>Discover arts and resources for schools, groups and lifelong learners.</p>
+        <a href="about.html">Learn more &raquo;</a>
+    </section>
+
+    <footer class="site-footer">
+        <section>
+            <h2>Admissions</h2>
+            <p>Adults: $12<br>Students &amp; Seniors: $8<br>Children under 12: Free<br>Members: Free</p>
+        </section>
+        <section>
+            <h2>Hours</h2>
+            <p>Tuesday–Friday: 10am–6pm<br>Saturday: 10am–8pm<br>Sunday: 12pm–5pm<br>Monday: Closed<br>Major Holidays: Closed</p>
+        </section>
+        <section>
+            <h2>Location</h2>
+            <p>Aurora Art Museum<br>123 Main Street, Harrisburg, PA 17110</p>
+        </section>
+    </footer>
+    <script>
+        document.querySelectorAll(".nav-menu").forEach((menu) => {
+            const toggle = menu.querySelector(".menu-toggle");
+            toggle.addEventListener("click", () => {
+                const isOpen = menu.classList.toggle("is-open");
+                toggle.setAttribute("aria-expanded", String(isOpen));
+            });
+        });
+    </script>
+</body>
+</html>

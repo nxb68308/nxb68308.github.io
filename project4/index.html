@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Art Museum</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+
+        :root {
+            --ink: #172238;
+            --blue: #2374a8;
+            --teal: #0aa69a;
+            --cream: #f5f4ef;
+        }
+
+        html, body { background: #fff; }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: #fff;
+            font-family: "DM Sans", Arial, sans-serif;
+        }
+
+        a { color: inherit; }
+
+        .site-header {
+            min-height: 78px;
+            padding: 12px max(4%, calc((100% - 1180px) / 2));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand-mark {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border: none;
+        }
+
+        .brand-name {
+            font-family: "Roboto Condensed", Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .02em;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: clamp(14px, 2vw, 28px);
+            font-family: "Roboto Condensed", Arial, sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        nav a { text-decoration: none; }
+        .site-header nav a:not(.ticket-link) { transition: color .18s ease; }
+        .site-header nav a:not(.ticket-link):hover,
+        .site-header nav a:not(.ticket-link):focus-visible { color: var(--teal); }
+        .ticket-link, .button, .hero-button, .get-tickets { transition: filter .18s ease; }
+        .ticket-link:hover, .ticket-link:focus-visible,
+        .button:hover, .button:focus-visible,
+        .hero-button:hover, .hero-button:focus-visible,
+        .get-tickets:hover, .get-tickets:focus-visible { filter: brightness(.88); }
+        .menu-toggle { transition: color .18s ease, background-color .18s ease; }
+        .menu-toggle:hover, .menu-toggle:focus-visible { color: #fff; background: var(--teal); }
+    .menu-toggle { display: none; }
+
+        .ticket-link {
+            padding: 8px 12px;
+            color: #fff;
+            background: var(--teal);
+            font-size: 13px;
+        }
+
+        .hero {
+            min-height: 410px;
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            justify-content: flex-end;
+            overflow: hidden;
+            padding: 38px max(6%, calc((100% - 1120px) / 2)) 112px;
+            color: #fff;
+            background:
+                linear-gradient(90deg, rgba(16, 48, 74, .78) 0%, rgba(28, 102, 145, .36) 55%, rgba(28, 102, 145, .08) 100%),
+                url("https://images.unsplash.com/photo-1564399579883-451a5d44ec08?auto=format&fit=crop&w=1800&q=88") center 55% / cover;
+        }
+
+        .eyebrow {
+            margin: 0 0 12px;
+            font-family: "Roboto Condensed", Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        h1, h2, .artwork-title {
+            font-family: "Playfair Display", Georgia, serif;
+        }
+
+        h1 {
+            max-width: 690px;
+            margin: 0 0 12px;
+            font-size: clamp(38px, 4.4vw, 60px);
+            line-height: 1.02;
+        }
+
+        .hero-copy {
+            max-width: 480px;
+            margin: 0 0 18px;
+            font-size: 15px;
+            line-height: 1.45;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 9px 14px;
+            color: #fff;
+            background: var(--teal);
+            text-decoration: none;
+            font-family: "Roboto Condensed", Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .hero-info {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            padding: 14px max(6%, calc((100% - 1120px) / 2));
+            background: rgba(23, 56, 82, .68);
+        }
+
+        .hero-info article { min-width: 0; }
+
+        .hero-info h2 {
+            margin: 0 0 3px;
+            font-family: "Roboto Condensed", Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        .hero-info p {
+            margin: 0;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        main {
+            padding: 24px max(6%, calc((100% - 1120px) / 2)) 32px;
+        }
+
+        main > h2 {
+            margin: 0 0 14px;
+            font-size: 28px;
+        }
+
+        .artwork-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .artwork img {
+            display: block;
+            width: 420px;
+            max-width: 100%;
+            height: 178px;
+            object-fit: cover;
+        }
+
+        .artwork-title {
+            margin: 9px 0 3px;
+            font-size: 18px;
+        }
+
+        .artwork-details,
+        .artwork-description { display: none; }
+
+        .visit-strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 240px;
+            margin: 0 max(6%, calc((100% - 1120px) / 2)) 28px;
+            color: #fff;
+            background: var(--blue);
+        }
+
+        .visit-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 32px;
+        }
+
+        .visit-copy h2 {
+            margin: 0 0 8px;
+            font-size: 30px;
+        }
+
+        .visit-copy p {
+            max-width: 440px;
+            margin: 0 0 18px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .explore {
+            min-height: 280px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding: 34px max(6%, calc((100% - 1120px) / 2));
+            color: #fff;
+            background:
+                linear-gradient(90deg, rgba(10, 35, 54, .82) 0%, rgba(10, 35, 54, .28) 58%, rgba(10, 35, 54, .05) 100%),
+                url("https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=1800&q=85") center 58% / cover;
+        }
+
+        .explore-copy { max-width: 460px; }
+
+        .explore-copy h2 {
+            margin: 0 0 8px;
+            font-size: 34px;
+        }
+
+        .explore-copy p {
+            margin: 0 0 18px;
+            font-size: 13px;
+        }
+
+        .site-footer {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            padding: 26px max(6%, calc((100% - 1120px) / 2));
+            color: #fff;
+            background: var(--blue);
+        }
+
+        .site-footer h2 {
+            margin: 0 0 7px;
+            font-size: 17px;
+        }
+
+        .site-footer p {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        @media (max-width: 760px) {
+            .site-header { position: relative; flex-wrap: nowrap; padding: 14px 5%; }
+            .nav-menu { position: relative; margin-left: auto; }
+            .menu-toggle { display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 8px 11px; border: 1px solid currentColor; color: inherit; background: transparent; cursor: pointer; font-family: "Roboto Condensed", Arial, sans-serif; font-size: 14px; font-weight: 700; }
+            .menu-icon { width: 18px; height: 2px; background: currentColor; box-shadow: 0 -6px currentColor, 0 6px currentColor; }
+            .nav-menu nav { display: none; position: absolute; top: calc(100% + 10px); right: 0; z-index: 20; width: min(240px, calc(100vw - 32px)); flex-direction: column; align-items: stretch; gap: 0; padding: 8px; border: 1px solid #dfe4e8; background: #fff; box-shadow: 0 8px 24px rgba(23, 34, 56, .16); font-size: 15px; }
+            .nav-menu.is-open nav { display: flex; }
+            .nav-menu nav a { padding: 10px 12px; }
+            .nav-menu nav .ticket-link { margin-top: 4px; text-align: center; }
+            .hero { min-height: 520px; padding: 36px 6% 185px; }
+            .hero-info { grid-template-columns: 1fr; gap: 7px; }
+            main { padding: 24px 6%; }
+            .artwork-list { grid-template-columns: 1fr; }
+            .artwork img { height: 210px; }
+            .visit-strip { grid-template-columns: 1fr; margin: 0 6% 24px; }
+            .explore { min-height: 320px; }
+            .site-footer { grid-template-columns: 1fr; gap: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#top" aria-label="Aurora Art Museum home">
+            <img class="brand-mark" src="logo.png" alt="Aurora Art Museum logo">
+            <span class="brand-name">AURORA ART MUSEUM</span>
+        </a>
+        <div class="nav-menu">
+        <div class="nav-menu">
+            <button class="menu-toggle" type="button" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span>Menu</span></button>
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="exhibitions.html">Exhibitions</a>
+                <a href="events.html">Events</a>
+                <a href="visit.html">Visit</a>
+                <a class="ticket-link" href="visit.html">Get tickets</a>
+            </nav>
+        </div>
+        </div>
+    </header>
+
+    <section class="hero" id="top">
+        <p class="eyebrow">Exhibitions &amp; Collection</p>
+        <h1>A world of stories,<br>yours to discover.</h1>
+        <p class="hero-copy">Explore new ideas, rich history, and experiences that connect us across time and culture.</p>
+        <a class="button" href="collection.html">Find out more</a>
+        <div class="hero-info">
+            <article>
+                <h2>Exhibition Schedule</h2>
+                <p>Through Oct. 20 · 10am–6pm<br>Wednesday Late: Open until 8pm</p>
+            </article>
+            <article>
+                <h2>Upcoming</h2>
+                <p>Emery International Art &amp; Conservation<br>Artist Residency Exhibition · Opening Sep. 14</p>
+            </article>
+            <article>
+                <h2>Plan Your Visit</h2>
+                <p>Art highlights · Events · Tours<br>Everything you need for a memorable visit</p>
+            </article>
+        </div>
+    </section>
+
+    <main id="collection">
+        <h2>Collection highlights</h2>
+        <div class="artwork-list">
+            <article class="artwork">
+                <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Deep blue waves and water under a dark sky">
+                <h3 class="artwork-title">“Midnight River”</h3>
+                <p class="artwork-details">Oil on canvas, 1964 · Harold Benton</p>
+            </article>
+
+            <article class="artwork">
+                <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Colorful abstract artwork with vivid geometric shapes">
+                <h3 class="artwork-title">“Ceremonial Vessel”</h3>
+                <p class="artwork-details">Hand-carved clay, c. 800 CE · Mesoamerica</p>
+            </article>
+        </div>
+    </main>
+
+    <section class="visit-strip" aria-label="Visitor activities">
+        <div class="visit-copy">
+            <h2>Make a day of it.</h2>
+            <p>Artist talks, family workshops and educational programs.</p>
+            <a class="button" href="events.html">Plan Your Visit</a>
+        </div>
+        <div class="visit-copy" aria-hidden="true"></div>
+    </section>
+
+    <section class="explore" id="explore">
+        <div class="explore-copy">
+            <h2>A place to explore.</h2>
+            <p>Discover remarkable works and find inspiration in every gallery.</p>
+            <a class="button" href="visit.html">Explore the Museum</a>
+        </div>
+    </section>
+
+    <footer class="site-footer" id="visit">
+        <section>
+            <h2>Admissions</h2>
+            <p>Adults: $12<br>Students &amp; Seniors: $8<br>Children under 12: Free<br>Members: Free</p>
+        </section>
+        <section>
+            <h2>Hours</h2>
+            <p>Tuesday–Friday: 10am–6pm<br>Saturday: 10am–8pm<br>Sunday: 12pm–5pm<br>Monday: Closed<br>Major Holidays: Closed</p>
+        </section>
+        <section>
+            <h2>Location</h2>
+            <p>Aurora Art Museum<br>123 Main Street, Harrisburg, PA 17110</p>
+        </section>
+    </footer>
+    <script>
+        document.querySelectorAll(".nav-menu").forEach((menu) => {
+            const toggle = menu.querySelector(".menu-toggle");
+            toggle.addEventListener("click", () => {
+                const isOpen = menu.classList.toggle("is-open");
+                toggle.setAttribute("aria-expanded", String(isOpen));
+            });
+        });
+    </script>
+</body>
+</html>
